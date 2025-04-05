@@ -1,0 +1,3 @@
+Some important documentation about the internals:
+- [How MSBuild builds projects](https://learn.microsoft.com/en-us/visualstudio/msbuild/build-process-overview?view=vs-2022): details about evaluation phase, execution phase, etc.
+- [MSBuild internals for C++ projects](https://learn.microsoft.com/en-us/cpp/build/reference/msbuild-visual-cpp-overview?view=msvc-170): details about properties and targets specific to C++ projects
