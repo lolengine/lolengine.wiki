@@ -35,7 +35,7 @@ The root node. Defines the MSBuild version and the targets that are built by def
 - Should not be platform- or configuration-dependent.
 
 ```xml
-  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.default.props" />
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
 ```
 
 - Shipped with Visual Studio. Should not be modified.
