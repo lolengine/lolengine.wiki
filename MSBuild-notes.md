@@ -5,6 +5,11 @@ Some important documentation about the internals:
 - [MSBuild internals for C++ projects](https://learn.microsoft.com/en-us/cpp/build/reference/msbuild-visual-cpp-overview?view=msvc-170): details about properties and targets specific to C++ projects
 - [Customizing C++ builds](https://learn.microsoft.com/en-us/visualstudio/msbuild/customize-cpp-builds?view=vs-2022)
 
+## Properties
+
+- Empty properties can be declared using `<Foo />` instead of `<Foo></Foo>`
+- Property definitions can use C# functions: [Property functions](https://learn.microsoft.com/en-us/visualstudio/msbuild/property-functions?view=vs-2022)
+
 ## Minimal .vcxproj file for C++
 
 This is a synthesis of the [Visual Studio 2022 documentation](https://learn.microsoft.com/en-us/cpp/build/reference/vcxproj-file-structure?view=msvc-170), the contents of the Microsoft-provided toolchain, and additional information gathered from experiments.
@@ -104,7 +109,13 @@ The root node. Defines the MSBuild version and the targets that are built by def
 - Define the C++ targets for build, clean, etc.
 - Imports `Microsoft.Cpp.Current.targets` which itself:
   - Imports `$(ForceImportBeforeCppTargets)` at the very beginning
-  - Imports `Platform.targets` from the selected platform
+  - Imports `Platform.targets` from the selected platform, which itself:
+    - Imports `Microsoft.CppCommon.targets`, which itself:
+      - Imports `Microsoft.CppBuild.targets`, which itself:
+        - Imports `Microsoft.BuildSteps.Targets`, which itself:
+          - Imports `Microsoft.Common.targets`, which itself:
+            - Imports `Microsoft.Common.CurrentVersion.targets`, which itself:
+              - Imports `$(MSBuildProjectFullPath).user`
   - Imports `Microsoft.CppClean.targets`
   - Imports `$(ForceImportAfterCppTargets)` at the very end
 - Imports `Microsoft.Cpp.DesignTime.targets` when in the IDE
